@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jebitha Rini P | Portfolio</title>
+    <style>
+        :root {
+            /* Dark Theme Colors */
+            --bg-grad-1: #0f172a; --bg-grad-2: #1e3a8a; --bg-grad-3: #1e293b;
+            --text-main: #ffffff; --accent: #3b82f6; --card-bg: rgba(255, 255, 255, 0.05);
+        }
+        [data-theme="light"] {
+            /* Light Theme: Pale Yellow, Lavender, Pink */
+            --bg-grad-1: #fef3c7; --bg-grad-2: #e9d5ff; --bg-grad-3: #fce7f3;
+            --text-main: #2d1b4e; --accent: #d946ef; --card-bg: rgba(255, 255, 255, 0.6);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        html { scroll-behavior: smooth; }
+        
+        body { 
+            background: radial-gradient(circle at 50% 50%, var(--bg-grad-1), var(--bg-grad-2), var(--bg-grad-3));
+            background-size: 300% 300%;
+            animation: moveBlobs 20s ease infinite;
+            color: var(--text-main); line-height: 1.6; font-size: 1.3rem; min-height: 100vh; transition: 0.5s;
+        }
+
+        @keyframes moveBlobs { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        /* Header Layout */
+        header { 
+            position: fixed; top: 0; width: 100%; padding: 20px 50px; 
+            display: flex; justify-content: space-between; align-items: center; 
+            background: rgba(0,0,0,0.1); backdrop-filter: blur(10px); z-index: 1000;
+        }
+        .nav-links { display: flex; align-items: center; gap: 30px; }
+        .nav-links a { color: var(--text-main); text-decoration: none; font-weight: bold; }
+        
+        .theme-logo-box { 
+            width: 50px; height: 50px; border: 2px solid var(--accent); 
+            display: flex; justify-content: center; align-items: center; 
+            cursor: pointer; border-radius: 10px; font-size: 1.5rem;
+        }
+
+        /* Sections */
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; }
+        .hero h1 { font-size: 4rem; margin-bottom: 10px; }
+        
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        section { padding: 80px 0; }
+        h2 { font-size: 3.5rem; margin-bottom: 30px; color: var(--accent); }
+        .card { background: var(--card-bg); padding: 40px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.2); margin-top: 20px; }
+        
+        .skill-badge { display: inline-block; padding: 10px 20px; border: 1px solid var(--accent); border-radius: 50px; margin: 5px; font-size: 1.1rem; }
+        .cert-item { margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+
+        /* Added CSS Grid for Certifications */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .cert-box { cursor: pointer; text-align: center; }
+        .modal { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.8); z-index: 3000; justify-content: center; align-items: center; }
+        .modal-content { background: #1e293b; padding: 40px; border-radius: 20px; text-align: center; border: 1px solid var(--accent); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div style="font-weight: 900; font-size: 1.5rem;">JEBITHA RINI P</div>
+        <nav class="nav-links">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#certs">Certifications</a>
+            <a href="#contact">Contact</a>
+            <div class="theme-logo-box" id="themeToggle">🌓</div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Hi, I'm Jebitha Rini P</h1>
+            <p style="font-size: 1.5rem;">Second-Year Engineering Student | Web Developer</p>
+        </section>
+
+        <div class="container">
+            <section id="about">
+                <h2>About Me</h2>
+                <div class="card">
+                    <p>I am a passionate Second-Year Engineering student and a budding web developer.
+
+Currently in my second year, I am steadily building my skills in Java and Web Technologies with a strong interest in creating visually appealing and practical software solutions.
+
+I actively participate in technical events, hackathons, and mini projects, which enhance my problem‑solving and teamwork skills.</p>
+                    <h3 style="margin-top: 20px;">Skills</h3>
+                    <div style="margin-top: 15px;">
+                        <span class="skill-badge">HTML5 & CSS3</span>
+                        <span class="skill-badge">JavaScript</span>
+                        <span class="skill-badge">GitHub & Version Control</span>
+                        <span class="skill-badge">UI/UX Basics</span>
+                        <span class="skill-badge">Web Accessibility</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="projects">
+                <h2>Projects</h2>
+                <div class="card"><h3>Portfolio Website</h3><p>Showcasing my technical journey and skills.</p></div>
+
+    
+    <div class="card">
+        <h3>Inventory Management System</h3>
+        <p>Java-based system with JDBC integration for tracking inventory data via NetBeans.</p>
+    </div>
+
+    <div class="card" style="margin-top: 20px;">
+        <h3>Traffic Controller (DFA)</h3>
+        <p>Theory of Computation project using Deterministic Finite Automata implemented with Arduino Uno.</p>
+    </div>
+</section>
+
+            <section id="certs">
+                <h2>Certifications</h2>
+                <div class="card-grid">
+                    <div class="card cert-box" onclick="openModal('AI for Beginners', 'HP Life Foundation | 2026')">
+                        <h3>AI for Beginners</h3>
+                    </div>
+                    <div class="card cert-box" onclick="openModal('Gen AI Literacy', 'Simplilearn SkillUp | 2026')">
+                        <h3>Gen AI Literacy</h3>
+                    </div>
+                    <div class="card cert-box" onclick="openModal('Database Management System', 'IIT Kharagpur (NPTEL) | 2026')">
+                        <h3>Database Management</h3>
+                    </div>
+                    <div class="card cert-box" onclick="openModal('National Level Quiz', 'BIS - World Standards Day | 2025')">
+                        <h3>National Level Quiz</h3>
+                    </div>
+                </div>
+            </section>
+
+            <div id="certModal" class="modal" onclick="this.style.display='none'">
+                <div class="modal-content" onclick="event.stopPropagation()">
+                    <h2 id="modalTitle"></h2>
+                    <p id="modalDesc"></p>
+                    <button onclick="document.getElementById('certModal').style.display='none'" style="margin-top:20px; padding:10px 20px;">Close</button>
+                </div>
+            </div>
+
+            <section id="contact">
+                <h2>Contact</h2>
+                <div class="card">
+                    <form id="contactForm">
+                        <input type="text" id="name" placeholder="Name" required style="width:100%; padding:15px; margin-bottom:15px; border-radius:10px;">
+                        <input type="email" id="email" placeholder="Email" required style="width:100%; padding:15px; margin-bottom:15px; border-radius:10px;">
+                        <textarea id="message" placeholder="Message" required style="width:100%; padding:15px; border-radius:10px;"></textarea>
+                        <button type="submit" style="margin-top:15px; padding:15px 30px; cursor:pointer; border-radius:10px; background:var(--accent); color:white; border:none; font-size:1.2rem;">Submit</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="successModal" onclick="this.style.display='none'" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); justify-content:center; align-items:center; z-index:2000;">
+        <div style="background:white; color:black; padding:40px; border-radius:20px;">
+            <h3>Message Sent Successfully! ✅</h3>
+        </div>
+    </div>
+
+    <script>
+        function openModal(title, desc) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalDesc').innerText = desc;
+            document.getElementById('certModal').style.display = 'flex';
+        }
+
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            document.body.dataset.theme = document.body.dataset.theme === 'light' ? '' : 'light';
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('successModal').style.display = 'flex';
+            document.getElementById('contactForm').reset();
+        });
+    </script>
+</body>
+</html>
